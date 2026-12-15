@@ -1,0 +1,15 @@
+[
+  {
+    "model": "courses.course",
+    "pk": 1,
+    "fields": {
+      "title": "Линейная алгебра",
+      "description": "Учебный пример: векторы и матрицы.",
+      "creation_date": "2026-01-01T12:00:00Z",
+      "is_active": true,
+      "year_id": null,
+      "teacher_id": null,
+      "group_id": null
+    }
+  }
+]
