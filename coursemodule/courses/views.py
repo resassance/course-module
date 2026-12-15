@@ -95,12 +95,17 @@ def course_requests(request, pk):
                 status=403
             )
 
-        data = {'course': pk, 'auditor_id': request.user.id}
-        serializer = CourseRequestSerializer(data=data)
-        if serializer.is_valid():
-            serializer.save()
-            return Response({'status': 'success', 'data': serializer.data}, status=201)
-        return Response({'status': 'error', 'message': serializer.errors}, status=400)
+        course = Course.objects.filter(pk=pk).first()
+        if course is None:
+            return Response({'status': 'error', 'message': 'Course not found'}, status=404)
+
+        application, created = CourseRequest.objects.get_or_create(
+            course=course, auditor_id=request.user
+        )
+        if not created:
+            return Response({'status': 'error', 'message': 'Request already exists'}, status=400)
+        serializer = CourseRequestSerializer(application)
+        return Response({'status': 'success', 'data': serializer.data}, status=201)
 
 
 @api_view(['PATCH'])
